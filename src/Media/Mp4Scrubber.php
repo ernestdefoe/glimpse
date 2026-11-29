@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ErnestDefoe\Glimpse\Media;
 
 use Psr\Http\Message\StreamInterface;
+
 /**
  * Removes the metadata a phone writes into an MP4 or QuickTime file (the place it was filmed,
  * the device, the owner) without re-encoding it, and reads its duration.

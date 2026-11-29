@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ErnestDefoe\Glimpse\Media;
 
 use Psr\Http\Message\StreamInterface;
+
 /**
  * Removes the metadata of a WebM file (Tags, Attachments, and the Info element's Title) without
  * re-encoding it, and reads its duration from the Info element.

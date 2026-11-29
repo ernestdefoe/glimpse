@@ -13,11 +13,11 @@ use ErnestDefoe\Glimpse\StoryMedia;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Intervention\Image\Encoders\GifEncoder;
 use Intervention\Image\Encoders\WebpEncoder;
 use Intervention\Image\Exceptions\RuntimeException as ImageException;
 use Intervention\Image\ImageManager;
-use Illuminate\Database\Query\Builder as QueryBuilder;
 use Laminas\Diactoros\StreamFactory;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\UploadedFileInterface;
@@ -168,6 +168,7 @@ class Uploader
     private function storeVideo(StoryMedia $media, StreamInterface $upload, string $format): void
     {
         $scratch = $this->streams->createStream();
+
         try {
             while (! $upload->eof()) {
                 $scratch->write($upload->read(1048576));

@@ -18,7 +18,6 @@ use Psr\Http\Message\ResponseInterface;
  */
 abstract class GlimpseTestCase extends TestCase
 {
-
     /** Whether ianm/follow-users is on for this test class. */
     protected bool $follows = true;
 

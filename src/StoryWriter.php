@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace ErnestDefoe\Glimpse;
 
 use Carbon\Carbon;
+use ErnestDefoe\Glimpse\Approval\Approval;
 use ErnestDefoe\Glimpse\Enum\Audience;
 use ErnestDefoe\Glimpse\Enum\Status;
 use ErnestDefoe\Glimpse\Event\Published;
 use ErnestDefoe\Glimpse\Event\Removed;
 use ErnestDefoe\Glimpse\Follows\FollowGraph;
-use ErnestDefoe\Glimpse\Approval\Approval;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
