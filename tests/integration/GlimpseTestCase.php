@@ -51,6 +51,12 @@ abstract class GlimpseTestCase extends TestCase
         $this->setting('ernestdefoe-glimpse.flood_seconds', 0);
     }
 
+    /** A message as the forum renders it: the raw key on Flarum 2.0 (no strings loaded in tests), the English sentence on 2.x (default-language fallback). */
+    protected function trans(string $key, array $params = []): string
+    {
+        return $this->app()->getContainer()->make('translator')->trans('ernestdefoe-glimpse.api.'.$key, $params);
+    }
+
     /** @return array<string, mixed> */
     protected function json(ResponseInterface $response): array
     {

@@ -131,8 +131,7 @@ class MediaTest extends GlimpseTestCase
 
         $refused = $this->upload(2, \ErnestDefoe\Glimpse\Tests\unit\GifFramesTest::gif(301), 'a.gif', 'image/gif');
         $this->assertSame(422, $refused->getStatusCode());
-        // The test catalogue has no extension locales: the key or its text.
-        $this->assertMatchesRegularExpression('/too_many_frames|too many frames/', (string) $refused->getBody());
+        $this->assertSame($this->trans('too_many_frames'), $this->json($refused)['errors'][0]['detail']);
         $this->assertSame(0, StoryMedia::query()->count());
 
         // A common animation (60 frames of 480×480) goes through, and stays a GIF.

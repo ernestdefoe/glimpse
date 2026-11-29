@@ -38,8 +38,7 @@ class MemberLockTest extends GlimpseTestCase
     {
         $this->assertSame(422, $response->getStatusCode(), (string) $response->getBody());
         $error = $this->json($response)['errors'][0];
-        // The test forum's catalogue doesn't load extension locales, so the key itself may come back.
-        $this->assertContains($error['detail'], ['You just did the same thing a moment ago. Please try again.', 'ernestdefoe-glimpse.api.busy']);
+        $this->assertSame($this->trans('busy'), $error['detail']);
         $this->assertSame("/data/attributes/$pointer", $error['source']['pointer']);
     }
 
@@ -59,8 +58,8 @@ class MemberLockTest extends GlimpseTestCase
         // Let go after a refused save too: at the limit, the next one is refused for the limit, not the lock.
         $limit = $this->post(2, ['kind' => 'text', 'text' => 'Again', 'background' => 1]);
         $this->assertSame(422, $limit->getStatusCode());
-        $this->assertStringContainsString('daily_limit', (string) $limit->getBody());
-        $this->assertStringContainsString('daily_limit', (string) $this->post(2, ['kind' => 'text', 'text' => 'Again', 'background' => 1])->getBody());
+        $this->assertSame($this->trans('daily_limit', ['{count}' => 1]), $this->json($limit)['errors'][0]['detail']);
+        $this->assertSame($this->trans('daily_limit', ['{count}' => 1]), $this->json($this->post(2, ['kind' => 'text', 'text' => 'Again', 'background' => 1]))['errors'][0]['detail']);
     }
 
     #[Test]
