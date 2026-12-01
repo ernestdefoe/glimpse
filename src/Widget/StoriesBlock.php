@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ErnestDefoe\Glimpse\Widget;
 
-use Ernestdefoe\PageBuilder\Block\BlockInterface;
+use ErnestDefoe\PageBuilder\Block\BlockInterface;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 

@@ -119,7 +119,7 @@ return [
         ])
         // The ring bar as a Page Builder block.
         ->whenExtensionEnabled('ernestdefoe-page-builder', fn (): array => [
-            new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(StoriesBlock::class),
+            new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(StoriesBlock::class),
         ]),
 
     (new Extend\Notification())

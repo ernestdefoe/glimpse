@@ -35,6 +35,9 @@
         "flarum/core": "^2.0",
         "intervention/image": "^3.0"
     },
+    "conflict": {
+        "ernestdefoe/page-builder": "<3.18.2"
+    },
     "suggest": {
         "ianm/follow-users": "Rings of people you follow come first, and stories can be shared with followers only.",
         "fof/ignore-users": "Members you ignore never show in your bar.",
