@@ -1,6 +1,7 @@
 import app from 'flarum/forum/app';
 import Extend from 'flarum/common/extenders';
 import Notification from 'flarum/forum/components/Notification';
+import username from 'flarum/common/helpers/username';
 import Story from './models/Story';
 import StoryHighlight from './models/StoryHighlight';
 import StoryMedia from './models/StoryMedia';
@@ -29,7 +30,7 @@ function notificationComponent(type: string) {
       return story ? app.route('glimpse.story', { id: story.id() }) : app.route('glimpse.stories');
     }
     content() {
-      return t(`notifications.${type}`, { user: this.attrs.notification.fromUser() });
+      return t(`notifications.${type}`, { name: username(this.attrs.notification.fromUser()) });
     }
     excerpt() {
       const story = this.attrs.notification.subject() as Story | null;
