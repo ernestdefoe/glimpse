@@ -1,5 +1,6 @@
+import { arrowStep, fromStart, swipeStep } from '../../common/kit/rtl';
 /**
- * Touch and mouse on the story card: tap the right two thirds to go on, the left third to go back,
+ * Touch and mouse on the story card: tap the right two thirds to go on, the left third to go back (mirrored on a right-to-left forum),
  * hold to pause, drag down to close, swipe sideways to change person. Pointer events, so one code path
  * serves mouse, pen and touch.
  */
@@ -62,13 +63,14 @@ export default class Gestures {
     const wasHold = this.release();
 
     if (dy > CLOSE_PX && Math.abs(dy) > Math.abs(dx)) return this.target.close();
-    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) return dx < 0 ? this.target.nextPerson() : this.target.previousPerson();
+    // Right to left, a swipe to the right shows the next person and the left two thirds go forward.
+    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) return swipeStep(dx) > 0 ? this.target.nextPerson() : this.target.previousPerson();
 
     const card = this.target.card();
     if (wasHold || start.moved || !card) return;
     const rect = card.getBoundingClientRect();
-    if (e.clientX - rect.left > rect.width / 3) this.target.forward();
-    else this.target.back();
+    if (fromStart(new DOMRect(e.clientX, 0, 0, 0), rect, card) < rect.width / 3) this.target.back();
+    else this.target.forward();
   }
 
   cancel(): void {
@@ -93,10 +95,11 @@ export default class Gestures {
   }
 }
 
-/** The viewer's keys: ← → to move, Space to pause, Esc to close. Typing in a field or a modal keeps its keys. */
+/** The viewer's keys: ← → to move (mirrored right to left), Space to pause, Esc to close. Typing in a field or a modal keeps its keys. */
 export function keys(e: KeyboardEvent, on: { forward(): void; back(): void; pause(): void; escape(): void }): void {
   if ((e.target as HTMLElement | null)?.closest('input, textarea, .ModalManager')) return;
-  const action = { ArrowRight: on.forward, ArrowLeft: on.back, ' ': on.pause, Escape: on.escape }[e.key];
+  const step = arrowStep(e.key);
+  const action = step ? (step > 0 ? on.forward : on.back) : { ' ': on.pause, Escape: on.escape }[e.key];
   if (!action) return;
   e.preventDefault();
   action();

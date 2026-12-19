@@ -123,7 +123,7 @@ html:not(#x-glimpse) .GlimpseBar-all {
 .GlimpseRing-plus {
   position: absolute;
   top: 46px;
-  left: 48px;
+  inset-inline-start: 48px;
   width: 22px;
   height: 22px;
   padding: 0;
@@ -164,7 +164,7 @@ html:not(#x-glimpse) .GlimpseBar-all {
   }
   .GlimpseRing-plus {
     top: 36px;
-    left: 38px;
+    inset-inline-start: 38px;
   }
 }
 
@@ -181,13 +181,13 @@ html:not(#x-glimpse) .GlimpseBar-all {
   }
   .GlimpseRing-plus {
     top: 42px;
-    left: 44px;
+    inset-inline-start: 44px;
   }
 }
 
 .GlimpseNav-queue[data-count]::after {
   content: attr(data-count);
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 6px;
   border-radius: 8px;
   font-size: 11px;
@@ -265,8 +265,8 @@ body.GlimpseViewer-open {
 .GlimpseViewer-progress {
   position: absolute;
   top: 10px;
-  left: 10px;
-  right: 10px;
+  inset-inline-start: 10px;
+  inset-inline-end: 10px;
   z-index: 3;
   display: flex;
   gap: 4px;
@@ -294,8 +294,8 @@ body.GlimpseViewer-open {
 .GlimpseViewer-head {
   position: absolute;
   top: 20px;
-  left: 10px;
-  right: 10px;
+  inset-inline-start: 10px;
+  inset-inline-end: 10px;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -353,7 +353,7 @@ html:not(#x-glimpse) .GlimpseViewer-author {
 .GlimpseViewer-close {
   position: absolute;
   top: 12px;
-  right: 16px;
+  inset-inline-end: 16px;
   z-index: 6;
   font-size: 26px;
 }
@@ -374,11 +374,15 @@ html:not(#x-glimpse) .GlimpseViewer-author {
     outline: 2px solid #fff;
     outline-offset: 2px;
   }
+  // The chevrons point along the reading direction (previous sits on the right of a right-to-left forum).
+  &:dir(rtl) i {
+    transform: scaleX(-1);
+  }
 }
 .GlimpseViewer-menu {
   position: absolute;
   top: 60px;
-  right: 10px;
+  inset-inline-end: 10px;
   z-index: 7;
   min-width: 200px;
   margin: 0;
@@ -395,7 +399,7 @@ html:not(#x-glimpse) .GlimpseViewer-author {
     border: 0;
     background: none;
     color: #111;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 
     &:hover,
@@ -407,7 +411,7 @@ html:not(#x-glimpse) .GlimpseViewer-author {
     }
     .fas {
       width: 18px;
-      margin-right: 4px;
+      margin-inline-end: 4px;
     }
   }
 }
@@ -438,8 +442,8 @@ html:not(#x-glimpse) .GlimpseViewer-author {
 }
 .GlimpseViewer-foot {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   z-index: 3;
   padding: 48px 12px calc(14px + env(safe-area-inset-bottom));
@@ -698,7 +702,8 @@ html:not(#x-glimpse) .GlimpseViewer-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 0 6px 6px 0;
+  margin-block: 0 6px;
+  margin-inline: 0 6px;
   padding: 5px 12px;
   border: 1px solid var(--control-bg);
   border-radius: 16px;
@@ -727,7 +732,7 @@ html:not(#x-glimpse) .GlimpseViewer-link {
   gap: 12px;
 }
 .GlimpseCreate-lifetime {
-  margin-right: auto;
+  margin-inline-end: auto;
   color: var(--muted-color);
   font-size: 12.5px;
 }
@@ -762,7 +767,7 @@ html:not(#x-glimpse) .GlimpseViewer-link {
   color: var(--muted-color);
 }
 .GlimpseSeenBy-private {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 12px;
 }
 .GlimpseSeenBy-list {
@@ -804,7 +809,7 @@ html:not(#x-glimpse) .GlimpseSeenBy-user {
   white-space: nowrap;
 }
 .GlimpseSeenBy-reaction {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 20px;
 }
 .GlimpseSeenBy-empty {
@@ -884,7 +889,7 @@ html:not(#x-glimpse) .GlimpseSeenBy-user {
   overflow: hidden;
   background: var(--control-bg);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
 
   &:focus-visible {
     outline: 2px solid var(--primary-color);
@@ -908,7 +913,7 @@ html:not(#x-glimpse) .GlimpseSeenBy-user {
 .GlimpseCard-duration {
   position: absolute;
   top: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
   padding: 1px 8px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.5);
@@ -918,8 +923,8 @@ html:not(#x-glimpse) .GlimpseSeenBy-user {
 }
 .GlimpseCard-who {
   position: absolute;
-  left: 8px;
-  right: 8px;
+  inset-inline-start: 8px;
+  inset-inline-end: 8px;
   bottom: 8px;
   display: flex;
   align-items: center;
@@ -1060,7 +1065,7 @@ html:not(#x-glimpse) .GlimpseSeenBy-user {
 .GlimpseHighlights-remove {
   position: absolute;
   top: -2px;
-  right: 0;
+  inset-inline-end: 0;
   width: 22px;
   height: 22px;
   padding: 0;
